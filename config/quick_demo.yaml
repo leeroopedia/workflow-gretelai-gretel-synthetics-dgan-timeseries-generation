@@ -1,0 +1,37 @@
+# Quick demo configuration for fast iteration / testing.
+# Uses small network, few epochs, and small batch size.
+
+max_sequence_len: 20
+sample_len: 5
+
+attribute_noise_dim: 5
+feature_noise_dim: 5
+attribute_num_layers: 2
+attribute_num_units: 50
+feature_num_layers: 1
+feature_num_units: 50
+use_attribute_discriminator: true
+
+normalization: "ZERO_ONE"
+apply_feature_scaling: true
+apply_example_scaling: true
+binary_encoder_cutoff: 150
+
+batch_size: 256
+epochs: 10
+generator_learning_rate: 0.001
+generator_beta1: 0.5
+discriminator_learning_rate: 0.001
+discriminator_beta1: 0.5
+attribute_discriminator_learning_rate: 0.001
+attribute_discriminator_beta1: 0.5
+discriminator_rounds: 1
+generator_rounds: 1
+gradient_penalty_coef: 10.0
+attribute_gradient_penalty_coef: 10.0
+attribute_loss_coef: 1.0
+
+cuda: true
+mixed_precision_training: false
+
+num_examples: 100

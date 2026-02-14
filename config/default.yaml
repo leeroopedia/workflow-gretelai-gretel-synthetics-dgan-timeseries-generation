@@ -1,0 +1,42 @@
+# DGAN Timeseries Generation - Default Configuration
+# See src/models/config.py for full parameter documentation.
+
+# --- Model Architecture ---
+max_sequence_len: 20
+sample_len: 5
+
+attribute_noise_dim: 10
+feature_noise_dim: 10
+attribute_num_layers: 3
+attribute_num_units: 100
+feature_num_layers: 1
+feature_num_units: 100
+use_attribute_discriminator: true
+
+# --- Data Transformation ---
+normalization: "ZERO_ONE"          # ZERO_ONE or MINUSONE_ONE
+apply_feature_scaling: true
+apply_example_scaling: true
+binary_encoder_cutoff: 150
+
+# --- Training ---
+batch_size: 1024
+epochs: 400
+generator_learning_rate: 0.001
+generator_beta1: 0.5
+discriminator_learning_rate: 0.001
+discriminator_beta1: 0.5
+attribute_discriminator_learning_rate: 0.001
+attribute_discriminator_beta1: 0.5
+discriminator_rounds: 1
+generator_rounds: 1
+gradient_penalty_coef: 10.0
+attribute_gradient_penalty_coef: 10.0
+attribute_loss_coef: 1.0
+
+# --- Hardware ---
+cuda: true
+mixed_precision_training: false
+
+# --- Generation ---
+num_examples: 1000
